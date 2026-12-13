@@ -7,14 +7,19 @@ const userSchema = new mongoose.Schema(
       required: true,
       unique: true,
       trim: true,
-      lowercase:true
+      lowercase: true
     },
     hashedPassword: {
       type: String,
       required: true
     },
+    role: {
+      type: String,
+      enum: ["user", "admin"],
+      default: "user"
+    }
   },
-  { timestamps: true },
+  { timestamps: true }
 );
 
 userSchema.set("toJSON", {
