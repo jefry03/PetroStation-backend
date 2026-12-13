@@ -34,3 +34,5 @@ PetroStation
 14. As a user, I want to calculate fuel costs based on current fuel prices in Bahrain so that I can estimate my expenses.
 
 15. As a user, I want to view the average rating of each petrol station so that I can compare stations before visiting them.
+
+<img src="public/css/images/erd.png" width="60%">
