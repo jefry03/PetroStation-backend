@@ -22,7 +22,16 @@ async function getAllReview(req, res) {
         return res.status(500).json({ message: "Internal Server Error" })
     }
 }
-
+async function getReviewById(req,res) {
+  try {
+    const foundReview  = await Review.findById(req.params.ReviewId);
+    if (!foundReview) return res.status(404).json({ message: "review  Not Found" });
+    res.status(200).json(foundReview);
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ message: "Internal Server Error" });
+  }
+}
 async function updateReview(req, res) {
     try {
         const { rating, comment } = req.body;
@@ -65,4 +74,4 @@ async function deleteReview(req,res){
   }
 }
 
-module.exports = { createReview, getAllReview, updateReview , deleteReview }
+module.exports = { createReview, getAllReview, getReviewById , updateReview , deleteReview }
