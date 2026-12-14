@@ -9,8 +9,7 @@ async function createStation(req, res) {
             block: req.body.block,
             latitude: req.body.latitude,
             longitude: req.body.longitude,
-            openingHours: req.body.openingHours,
-            owner:req.admin._id
+            openingHours: req.body.openingHours
         })
 
         return res.status(201).json(newStation)
@@ -19,4 +18,13 @@ async function createStation(req, res) {
     }
 }
 
-module.exports = { createStation }
+async function getStations(req, res) {
+    try {
+        const stations = await Station.find({})
+        return res.status(200).json(stations)
+    } catch (error) {
+        return res.status(400).json({ error: error.message })
+    }
+}
+
+module.exports = { createStation, getStations }
