@@ -6,6 +6,8 @@ async function createStation(req, res) {
         const newStation = await Station.create({
             name: req.body.name,
             area: req.body.area,
+            Governorate:req.body.Governorate ,
+            Street:req.body.Street ,
             block: req.body.block,
             latitude: req.body.latitude,
             longitude: req.body.longitude,
