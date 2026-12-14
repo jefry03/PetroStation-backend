@@ -20,13 +20,74 @@ async function createStation(req, res) {
     }
 }
 
-async function getStations(req, res) {
+async function getAllStations(req, res) {
     try {
-        const stations = await Station.find({})
-        return res.status(200).json(stations)
-    } catch (error) {
-        return res.status(400).json({ error: error.message })
-    }
+        const allstations = await Station.find({})
+        return res.status(200).json(allstations)
+   } catch (err) {
+    console.log(err);
+    res.status(500).json({ message: "Internal Server Error" });
+  }
 }
 
-module.exports = { createStation, getStations }
+async function getStationById(req,res) {
+  try {
+    const foundStation = await Station.findById(req.params.StationId);
+    if (!foundStation) return res.status(404).json({ message: "Station Not Found" });
+    res.status(200).json(foundStation);
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ message: "Internal Server Error" });
+  }
+}async function updateStation(req,res){
+  try {
+    const { name, area ,  Governorate , Street ,  block , latitude ,  longitude , openingHours } = req.body;
+    const updatedStation = await Station.findByIdAndUpdate(
+      req.params.StationId,
+      {
+        name,
+        area,
+        Governorate,
+        Street ,
+        block ,
+        latitude ,
+        longitude ,
+         openingHours
+      },
+      { returnDocument: "after", runValidators: true },
+    );
+
+    if (!updatedStation) {
+      return res.status(404).json({ message: "station Not Found" });
+    }
+    res.status(200).json(updatedStation);
+  } catch (err) {
+    if (err.name === "ValidationError") {
+      return res.status(400).json({ message: err.message });
+    }
+
+    if (err.code === 11000) {
+      return res
+        .status(409)
+        .json({ message: "station with this name already exists" });
+    }
+    console.log(err);
+    res.status(500).json({ message: "Internal Server Error" });
+  }
+}
+
+async function deleteStation(req,res){
+  try {
+    const deletedStation = await Station.findByIdAndDelete(req.params.petId);
+    if (!deletedStation) {
+      return res.status(404).json({ message: "station Not Found" });
+    }
+    res.sendStatus(204);
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ message: "Internal Server Error" });
+  }
+}
+
+
+module.exports = { createStation, getAllStations , getStationById , updateStation , deleteStation}
