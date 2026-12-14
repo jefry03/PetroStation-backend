@@ -5,7 +5,14 @@ const stationSchema = new mongoose.Schema({
     type: String,
     required: true
   },
-
+  Governorate: {
+    type: String,
+    required: true
+  },
+  Street: {
+    type: String,
+    required: true
+  },
   area: {
     type: String,
     required: true
