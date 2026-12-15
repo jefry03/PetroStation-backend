@@ -4,7 +4,9 @@ async function createReview(req, res) {
     try {
         const newReview = await Review.create({
             rating: req.body.rating,
-            comment: req.body.comment
+            comment: req.body.comment,
+            user: req.user._id,
+            station:req.params.StationId
         })
 
         return res.status(201).json(newReview)

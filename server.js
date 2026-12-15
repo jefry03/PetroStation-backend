@@ -10,7 +10,8 @@ const connectToDB = require('./config/db.js')
 // Routes Import
 const authRoutes = require('./routes/auth.routes')
 const stationRoutes = require('./routes/station.routes')
-
+const reviewRoutes = require('./routes/review.routes')
+const serviceRoutes = require('./routes/service.routes')
 // Middleware
 app.use(
     cors({
@@ -25,8 +26,8 @@ app.use(morgan('dev'))
 // Routes
 app.use('/auth',authRoutes)
 app.use('/stations' , stationRoutes)
-
-
+app.use('/review' , reviewRoutes )
+app.use('/service' , serviceRoutes)
 
 
 
