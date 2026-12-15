@@ -62,7 +62,7 @@ async function signIn(req, res) {
     }
 
     // Construct the payload
-    const payload = { username: user.username, _id: user._id };
+    const payload = { username: user.username, _id: user._id, role: user.role };
 
 
     const accessToken = jwt.sign(payload, process.env.JWT_SECRET, {
@@ -73,6 +73,7 @@ async function signIn(req, res) {
       user: {
         _id: user._id,
         username: user.username,
+        role: user.role
       },
     });
   } catch (err) {
@@ -97,6 +98,7 @@ async function verifyUser(req, res) {
     return res.status(200).json({
         _id: user._id,
         username: user.username,
+        role: user.role
     });
   } catch (err) {
     console.error(err);

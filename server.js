@@ -29,7 +29,7 @@ app.use('/auth',authRoutes)
 app.use('/stations' , stationRoutes)
 app.use('/review' , reviewRoutes )
 app.use('/service' , serviceRoutes)
-app.use('/FuelTypes' )
+app.use('/FuelTypes', FuelTypesRoutes )
 
 
 // connect to database and listen on Port 3000
