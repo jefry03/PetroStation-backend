@@ -8,7 +8,7 @@ router.post('/:StationId' , verifyToken ,  isAdmin , ServicesController.CreateSe
 router.get('/:StationId' , verifyToken , ServicesController.getAllServices)
 router.get('/:StationId' , verifyToken , ServicesController.getServiceById)
 router.put('/:serviceId' , verifyToken ,  isAdmin , ServicesController.updateService )
-router.delete('/:StationId' , verifyToken ,  isAdmin , ServicesController.deleteService)
+router.delete('/:serviceId' , verifyToken ,  isAdmin , ServicesController.deleteService)
 
 
 module.exports = router;

@@ -39,12 +39,12 @@ async function updateService(req, res) {
     try {
         const { name , available } = req.body;
         const updatedService  = await service.findByIdAndUpdate(
-            req.params.service,
+            req.params.serviceId,
             { name , available },
             { returnDocument: "after", runValidators: true }
         );
 
-        if (updatedService) {
+        if (!updatedService) {
             return res.status(404).json({ message: "service Not Found" });
         }
 
@@ -66,7 +66,7 @@ async function updateService(req, res) {
 }
 async function deleteService(req,res){
   try {
-    const deletedService  = await service.findByIdAndDelete(req.params.petId);
+    const deletedService  = await service.findByIdAndDelete(req.params.serviceId);
     if ( !deletedService) {
       return res.status(404).json({ message: "service Not Found" });
     }

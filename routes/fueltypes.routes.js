@@ -5,9 +5,9 @@ const isAdmin = require('../middleware/isAdmin');
 
 router.post('/:StationId' , verifyToken , isAdmin , fuelTypesController.CreateFuelTypes)
 router.get('/:StationId' , verifyToken , fuelTypesController.getAllFuelTypes)
-router.get('/:StationId' , verifyToken ,  fuelTypesController.getFuelTypesById)
-router.put('/:serviceId' , verifyToken ,  isAdmin ,  fuelTypesController.updateFuelTypes )
-router.delete('/:StationId' , verifyToken ,  isAdmin , fuelTypesController.deleteFuelTypes)
+router.get('/types/:FuelTypesId' , verifyToken ,  fuelTypesController.getFuelTypesById)
+router.put('/:FuelTypesId' , verifyToken ,  isAdmin ,  fuelTypesController.updateFuelTypes )
+router.delete('/:FuelTypesId' , verifyToken ,  isAdmin , fuelTypesController.deleteFuelTypes)
 
 
 
