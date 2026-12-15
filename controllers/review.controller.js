@@ -65,7 +65,7 @@ async function updateReview(req, res) {
 }
 async function deleteReview(req,res){
   try {
-    const deletedReview = await Review.findByIdAndDelete(req.params.petId);
+    const deletedReview = await Review.findByIdAndDelete(req.params.ReviewId);
     if (!deletedReview) {
       return res.status(404).json({ message: "review  Not Found" });
     }

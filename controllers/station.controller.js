@@ -22,7 +22,7 @@ async function createStation(req, res) {
 
 async function getAllStations(req, res) {
     try {
-        const allstations = await Station.find({})
+        const allstations = await Station.find()
         return res.status(200).json(allstations)
    } catch (err) {
     console.log(err);
@@ -78,7 +78,7 @@ async function getStationById(req,res) {
 
 async function deleteStation(req,res){
   try {
-    const deletedStation = await Station.findByIdAndDelete(req.params.petId);
+    const deletedStation = await Station.findByIdAndDelete(req.params.StationId);
     if (!deletedStation) {
       return res.status(404).json({ message: "station Not Found" });
     }
