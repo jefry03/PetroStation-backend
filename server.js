@@ -12,6 +12,7 @@ const authRoutes = require('./routes/auth.routes')
 const stationRoutes = require('./routes/station.routes')
 const reviewRoutes = require('./routes/review.routes')
 const serviceRoutes = require('./routes/service.routes')
+const FuelTypesRoutes = require ('./routes/fueltypes.routes')
 // Middleware
 app.use(
     cors({
@@ -28,7 +29,7 @@ app.use('/auth',authRoutes)
 app.use('/stations' , stationRoutes)
 app.use('/review' , reviewRoutes )
 app.use('/service' , serviceRoutes)
-
+app.use('/FuelTypes' )
 
 
 // connect to database and listen on Port 3000
