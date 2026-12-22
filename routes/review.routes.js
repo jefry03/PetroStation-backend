@@ -4,7 +4,7 @@ const ReviewController = require('../controllers/review.controller')
 
 
 router.post('/:StationId' , verifyToken , ReviewController.createReview)
-router.get('/' , verifyToken , ReviewController.getAllReview)
+router.get('/station/:StationId', verifyToken ,  ReviewController.getAllReview)
 router.get('/:ReviewId' , verifyToken , ReviewController.getReviewById )
 router.put('/:ReviewId' , verifyToken , ReviewController.updateReview )
 router.delete('/:ReviewId' , verifyToken , ReviewController.deleteReview )

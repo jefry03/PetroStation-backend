@@ -17,11 +17,16 @@ async function CreateServices(req, res) {
 
 async function getAllServices(req, res) {
     try {
-        const allServices = await service.find()
-        return res.status(200).json(allServices)
+        const allServices = await service.find({
+            station: req.params.StationId
+        });
+
+        return res.status(200).json(allServices);
     } catch (err) {
-        console.log(err)
-        return res.status(500).json({ message: "Internal Server Error" })
+        console.log(err);
+        return res.status(500).json({
+            message: "Internal Server Error"
+        });
     }
 }
 
@@ -37,10 +42,10 @@ async function getServiceById(req, res) {
 }
 async function updateService(req, res) {
     try {
-        const { name , available } = req.body;
-        const updatedService  = await service.findByIdAndUpdate(
+        const { name, available } = req.body;
+        const updatedService = await service.findByIdAndUpdate(
             req.params.serviceId,
-            { name , available },
+            { name, available },
             { returnDocument: "after", runValidators: true }
         );
 
@@ -64,21 +69,21 @@ async function updateService(req, res) {
         return res.status(500).json({ message: "Internal Server Error" });
     }
 }
-async function deleteService(req,res){
-  try {
-    const deletedService  = await service.findByIdAndDelete(req.params.serviceId);
-    if ( !deletedService) {
-      return res.status(404).json({ message: "service Not Found" });
+async function deleteService(req, res) {
+    try {
+        const deletedService = await service.findByIdAndDelete(req.params.serviceId);
+        if (!deletedService) {
+            return res.status(404).json({ message: "service Not Found" });
+        }
+        res.sendStatus(204);
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({ message: "Internal Server Error" });
     }
-    res.sendStatus(204);
-  } catch (err) {
-    console.log(err);
-    res.status(500).json({ message: "Internal Server Error" });
-  }
 }
 
 
-module.exports = { CreateServices, getAllServices, getServiceById , updateService , deleteService}
+module.exports = { CreateServices, getAllServices, getServiceById, updateService, deleteService }
 
 
 

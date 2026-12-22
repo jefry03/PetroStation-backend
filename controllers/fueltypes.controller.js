@@ -18,11 +18,16 @@ async function CreateFuelTypes(req, res) {
 
 async function getAllFuelTypes(req, res) {
     try {
-        const allFuelTypes = await FuelTypes.find()
-        return res.status(200).json(allFuelTypes)
+        const allFuelTypes = await FuelTypes.find({
+            station: req.params.StationId
+        });
+
+        return res.status(200).json(allFuelTypes);
     } catch (err) {
-        console.log(err)
-        return res.status(500).json({ message: "Internal Server Error" })
+        console.log(err);
+        return res.status(500).json({
+            message: "Internal Server Error"
+        });
     }
 }
 
@@ -38,10 +43,10 @@ async function getFuelTypesById(req, res) {
 }
 async function updateFuelTypes(req, res) {
     try {
-        const { name , available } = req.body;
-        const updatedFuelTypes  = await FuelTypes.findByIdAndUpdate(
+        const { name, available } = req.body;
+        const updatedFuelTypes = await FuelTypes.findByIdAndUpdate(
             req.params.FuelTypesId,
-            { name , available },
+            { name, available },
             { returnDocument: "after", runValidators: true }
         );
 
@@ -65,21 +70,21 @@ async function updateFuelTypes(req, res) {
         return res.status(500).json({ message: "Internal Server Error" });
     }
 }
-async function deleteFuelTypes(req,res){
-  try {
-    const deletedFuelTypes  = await FuelTypes.findByIdAndDelete(req.params.FuelTypesId);
-    if (!deletedFuelTypes) {
-      return res.status(404).json({ message: "FuelType Not Found" });
+async function deleteFuelTypes(req, res) {
+    try {
+        const deletedFuelTypes = await FuelTypes.findByIdAndDelete(req.params.FuelTypesId);
+        if (!deletedFuelTypes) {
+            return res.status(404).json({ message: "FuelType Not Found" });
+        }
+        res.sendStatus(204);
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({ message: "Internal Server Error" });
     }
-    res.sendStatus(204);
-  } catch (err) {
-    console.log(err);
-    res.status(500).json({ message: "Internal Server Error" });
-  }
 }
 
 
-module.exports = { CreateFuelTypes,  getAllFuelTypes , getFuelTypesById , updateFuelTypes , deleteFuelTypes }
+module.exports = { CreateFuelTypes, getAllFuelTypes, getFuelTypesById, updateFuelTypes, deleteFuelTypes }
 
 
 

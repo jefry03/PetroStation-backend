@@ -11,7 +11,8 @@ async function createStation(req, res) {
             block: req.body.block,
             latitude: req.body.latitude,
             longitude: req.body.longitude,
-            openingHours: req.body.openingHours
+            openingHours: req.body.openingHours ,
+            image: req.file ? `/uploads/${req.file.filename}` : ''
         })
 
         return res.status(201).json(newStation)
@@ -39,21 +40,29 @@ async function getStationById(req,res) {
     console.log(err);
     res.status(500).json({ message: "Internal Server Error" });
   }
-}async function updateStation(req,res){
+}
+
+async function updateStation(req,res){
   try {
-    const { name, area ,  Governorate , Street ,  block , latitude ,  longitude , openingHours } = req.body;
+    const { name, area ,  Governorate , Street ,  block , latitude ,  longitude , openingHours  } = req.body;
+    const updateData = {
+      name,
+      area,
+      Governorate,
+      Street,
+      block,
+      latitude,
+      longitude,
+      openingHours
+    };
+
+    if (req.file) {
+      updateData.image = `/uploads/${req.file.filename}`;
+    }
+
     const updatedStation = await Station.findByIdAndUpdate(
       req.params.StationId,
-      {
-        name,
-        area,
-        Governorate,
-        Street ,
-        block ,
-        latitude ,
-        longitude ,
-         openingHours
-      },
+      updateData,
       { returnDocument: "after", runValidators: true },
     );
 

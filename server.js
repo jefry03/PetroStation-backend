@@ -30,7 +30,7 @@ app.use('/stations' , stationRoutes)
 app.use('/review' , reviewRoutes )
 app.use('/service' , serviceRoutes)
 app.use('/FuelTypes', FuelTypesRoutes )
-
+app.use('/uploads', express.static('uploads'))
 
 // connect to database and listen on Port 3000
 async function startServer() {
